@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Center Duty</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-label="Data center game">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Data Center Duty</p>
+            <h1>Daily Operations Shift</h1>
+          </div>
+          <div class="shift-clock" aria-live="polite">
+            <span id="shiftTime">07:00</span>
+            <small>Shift clock</small>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" aria-label="Interactive 3D data center floor"></canvas>
+          <div id="interactionHint" class="interaction-hint">Walk to a system to inspect it.</div>
+          <div id="mobileControls" class="mobile-controls" aria-label="Mobile movement controls">
+            <button type="button" data-move="up" aria-label="Move up">▲</button>
+            <button type="button" data-move="left" aria-label="Move left">◀</button>
+            <button type="button" data-action="repair" aria-label="Inspect or repair">Fix</button>
+            <button type="button" data-move="right" aria-label="Move right">▶</button>
+            <button type="button" data-move="down" aria-label="Move down">▼</button>
+          </div>
+        </div>
+
+        <div class="control-strip">
+          <button id="startShift" type="button">Start Shift</button>
+          <button id="pauseShift" type="button">Pause</button>
+          <button id="resetShift" type="button">Reset</button>
+          <span>Move with <kbd>WASD</kbd> or <kbd>arrow keys</kbd>. Inspect/repair with <kbd>E</kbd> or <kbd>Space</kbd>.</span>
+        </div>
+      </section>
+
+      <aside class="ops-panel" aria-label="Operations dashboard">
+        <section class="status-grid" aria-label="Data center status">
+          <article>
+            <span>Uptime</span>
+            <strong id="uptimeValue">99.990%</strong>
+          </article>
+          <article>
+            <span>Temp</span>
+            <strong id="tempValue">22.0°C</strong>
+          </article>
+          <article>
+            <span>Power</span>
+            <strong id="powerValue">68%</strong>
+          </article>
+          <article>
+            <span>Tickets</span>
+            <strong id="ticketValue">0</strong>
+          </article>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">
+            <h2>Shift Checklist</h2>
+            <span id="checklistCount">0/6</span>
+          </div>
+          <ul id="checklist" class="checklist"></ul>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">
+            <h2>Active Incidents</h2>
+            <span id="incidentCount">0</span>
+          </div>
+          <ul id="incidents" class="incident-list"></ul>
+        </section>
+
+        <section class="panel-section log-section">
+          <div class="section-title">
+            <h2>Operations Log</h2>
+          </div>
+          <ol id="opsLog" class="ops-log"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <div id="endModal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+        <h2 id="endTitle">Shift Complete</h2>
+        <p id="endSummary"></p>
+        <button id="playAgain" type="button">Run Another Shift</button>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
